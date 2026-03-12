@@ -9,3 +9,8 @@ The dataset(s) used in this projet were sourced from the following locations on 
 1. coffee_reviews.csv: https://www.kaggle.com/datasets/schmoyote/coffee-reviews-dataset/data
 2. cqi_reviews.csv: https://www.kaggle.com/datasets/fatihb/coffee-quality-data-cqi
 
+## Packages Used
+1. Pandas
+2. Numpy
+3. Matplotlib
+4. Seaborn
