@@ -9,17 +9,17 @@ def load_data():
 
 df = load_data()
 
-st.write("Welcome to the Coffee Explorer. Here is the raw data we collected and enriched:")
+st.write("Welcome to the Coffee Explorer. Here is the raw data that was collected and cleaned:")
 df
 
 st.subheader("Average Rating by Region")
-# Group the data by our new 'region' column
+# Group the data by new 'region' column
 region_stats = df.groupby("region")["rating"].mean().round(2)
 
 # plot average rating by region
 st.bar_chart(region_stats, x_label="Region", y_label="Average Rating")
 
-st.divider() # Draws a nice line across the screen
+st.divider()
 st.subheader("Deep Dive: Filter by Region")
 
 unique_regions = df["region"].dropna().unique()
