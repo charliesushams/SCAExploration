@@ -11,25 +11,29 @@ def get_region(country_name):
     else:
         return "Unknown"
 
-df = pd.read_csv("data/filter_coffee_cleaned.csv")
+def main():
+    df = pd.read_csv("data/filter_coffee_cleaned.csv")
 
-unique_countries = df["loc_country"].dropna().unique()
+    unique_countries = df["loc_country"].dropna().unique()
 
-# Create an empty dictionary to store findings
-region_map = {}
+    # Create an empty dictionary to store findings
+    region_map = {}
 
-print("Engaging API to fetch regions...")
+    print("Engaging API to fetch regions...")
 
-for country in unique_countries:
-    
-    region = get_region(country) 
-    region_map[country] = region
-    
-    time.sleep(0.5) 
-    print(f"Fetched region for {country}")
+    for country in unique_countries:
+        
+        region = get_region(country) 
+        region_map[country] = region
+        
+        time.sleep(0.5) 
+        print(f"Fetched region for {country}")
 
-# map regions onto original dataset
-df["region"] = df["loc_country"].map(region_map)
+    # map regions onto original dataset
+    df["region"] = df["loc_country"].map(region_map)
 
-df.to_csv("data/coffee_enriched.csv", index=False)
-print("Success: Merged dataset saved as coffee_enriched.csv")
+    df.to_csv("data/coffee_enriched.csv", index=False)
+    print("Success: Merged dataset saved as coffee_enriched.csv")
+
+if __name__ == "__main__":
+    main()
